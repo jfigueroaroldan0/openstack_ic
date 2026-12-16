@@ -166,11 +166,23 @@ resource "openstack_networking_floatingip_associate_v2" "fip_assoc_vm1" {
 
 resource "openstack_compute_instance_v2" "vm2" {
   name        = "maquina-2"
-  image_name  = var.image
+  image_name  = var.image_vm2
   flavor_name = var.flavor
   key_pair    = var.key_name
 
   network {
     port = openstack_networking_port_v2.port_vm2.id
   }
+}
+
+# Regla grupos de seguridad Proxy inverso
+
+resource "openstack_networking_secgroup_rule_v2" "http_rule" {
+  direction         = "ingress"
+  ethertype         = "IPv4"
+  protocol          = "tcp"
+  port_range_min    = 80
+  port_range_max    = 80
+  remote_ip_prefix  = "0.0.0.0/0"
+  security_group_id = openstack_networking_secgroup_v2.ssh_sg.id
 }

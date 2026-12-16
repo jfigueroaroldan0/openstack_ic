@@ -17,6 +17,9 @@ parameters:
   public_network:
     type: string
     description: "Nombre de la red pública"
+  image_vm2:
+    type: string
+    description: "Imagen para la máquina 2"
 
 resources:
 
@@ -112,7 +115,7 @@ resources:
     type: OS::Nova::Server
     properties:
       name: maquina-2
-      image: { get_param: image }
+      image: { get_param: image_vm2 }
       flavor: { get_param: flavor }
       key_name: { get_param: key_name }
       networks:
